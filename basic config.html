@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Belajar Basic Config bersama Rifal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            background:
+                radial-gradient(circle at top left, #075985 0%, transparent 35%),
+                radial-gradient(circle at bottom right, #312e81 0%, transparent 35%),
+                #0f172a;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 72px);
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION */
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
+        }
+
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #94a3b8;
+        }
+
+        /* MATERIAL */
+        .material {
+            background: #111827;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 4px solid #38bdf8;
+        }
+
+        .material h3 {
+            color: #38bdf8;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .material h4 {
+            color: #f8fafc;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .material p,
+        .material li {
+            color: #cbd5e1;
+        }
+
+        .material ul,
+        .material ol {
+            padding-left: 25px;
+        }
+
+        /* CODE */
+        .code-container {
+            position: relative;
+            margin-top: 15px;
+        }
+
+        pre {
+            background: #020617;
+            color: #a5f3fc;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border: 1px solid #334155;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            padding: 7px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #334155;
+            color: white;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: #0284c7;
+        }
+
+        /* NOTE */
+        .note {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid #0284c7;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .note strong {
+            color: #38bdf8;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #020617;
+            border-top: 1px solid #334155;
+            color: #64748b;
+        }
+
+        footer span {
+            color: #38bdf8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .menu {
+                gap: 10px;
+                font-size: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            section {
+                padding: 60px 15px;
+            }
+
+            .material {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-container">
+        <div class="logo">⚡ Rifal Config</div>
+
+        <ul class="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#materi">Materi</a></li>
+            <li><a href="#contoh">Contoh Config</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="hero" id="home">
+    <div class="hero-content">
+        <h1>Belajar <span>Basic Config</span></h1>
+
+        <p>
+            Belajar dasar-dasar konfigurasi jaringan bersama Rifal.
+            Mulai dari mengenal CLI, hostname, password, IP address,
+            VLAN, hingga konfigurasi dasar perangkat Cisco.
+        </p>
+
+        <a href="#materi" class="btn">
+            🚀 Mulai Belajar
+        </a>
+    </div>
+</header>
+
+
+<!-- MATERI -->
+<section id="materi">
+
+    <div class="section-title">
+        <h2>📚 Materi Basic Config</h2>
+        <p>
+            Pelajari konfigurasi dasar jaringan secara bertahap.
+        </p>
+    </div>
+
+
+    <!-- MATERI 1 -->
+    <div class="material">
+        <h3>1. Apa itu Basic Configuration?</h3>
+
+        <p>
+            Basic configuration adalah konfigurasi dasar yang dilakukan
+            pada perangkat jaringan seperti router dan switch agar
+            perangkat dapat digunakan dan dikelola dengan baik.
+        </p>
+
+        <h4>Contoh perangkat jaringan:</h4>
+
+        <ul>
+            <li>Router</li>
+            <li>Switch</li>
+            <li>Access Point</li>
+            <li>Firewall</li>
+        </ul>
+    </div>
+
+
+    <!-- MATERI 2 -->
+    <div class="material">
+        <h3>2. Mengenal Cisco CLI</h3>
+
+        <p>
+            CLI atau Command Line Interface merupakan antarmuka berbasis
+            perintah yang digunakan untuk melakukan konfigurasi perangkat
+            jaringan.
+        </p>
+
+        <h4>Mode dasar Cisco:</h4>
+
+        <ol>
+            <li>User EXEC Mode</li>
+            <li>Privileged EXEC Mode</li>
+            <li>Global Configuration Mode</li>
+            <li>Interface Configuration Mode</li>
+        </ol>
+
+        <div class="code-container">
+            <pre><code>Router&gt;
+Router&gt; enable
+Router# configure terminal
+Router(config)#</code></pre>
+        </div>
+    </div>
+
+
+    <!-- MATERI 3 -->
+    <div class="material">
+        <h3>3. Konfigurasi Hostname</h3>
+
+        <p>
+            Hostname digunakan untuk memberikan nama pada perangkat
+            sehingga lebih mudah dikenali.
+        </p>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">
+                Copy
+            </button>
+
+            <pre><code>enable
+configure terminal
+hostname RIFAL-ROUTER
+end</code></pre>
+        </div>
+
+        <div class="note">
+            <strong>Tips:</strong>
+            Gunakan nama hostname yang jelas agar perangkat mudah
+            dibedakan ketika terdapat banyak perangkat jaringan.
+        </div>
+    </div>
+
+
+    <!-- MATERI 4 -->
+    <div class="material">
+        <h3>4. Konfigurasi Password</h3>
+
+        <p>
+            Password digunakan untuk membantu membatasi akses ke
+            perangkat jaringan.
+        </p>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">
+                Copy
+            </button>
+
+            <pre><code>enable
+configure terminal
+
+enable secret rifal123
+
+line console 0
+password console123
+login
+
+end</code></pre>
+        </div>
+
+        <div class="note">
+            <strong>Catatan keamanan:</strong>
+            Contoh password di atas hanya untuk pembelajaran.
+            Gunakan password yang kuat dan unik pada perangkat nyata.
+        </div>
+    </div>
+
+
+    <!-- MATERI 5 -->
+    <div class="material">
+        <h3>5. Konfigurasi IP Address</h3>
+
+        <p>
+            IP address digunakan sebagai alamat perangkat dalam jaringan.
+            Pada router, IP dapat diberikan pada interface tertentu.
+        </p>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">
+                Copy
+            </button>
+
+            <pre><code>enable
+configure terminal
+
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+
+end</code></pre>
+        </div>
+
+        <h4>Penjelasan:</h4>
+
+        <ul>
+            <li><b>interface gigabitEthernet 0/0</b> → memilih interface.</li>
+            <li><b>ip address</b> → memberikan alamat IP.</li>
+            <li><b>255.255.255.0</b> → subnet mask.</li>
+            <li><b>no shutdown</b> → mengaktifkan interface.</li>
+        </ul>
+    </div>
+
+
+    <!-- MATERI 6 -->
+    <div class="material">
+        <h3>6. Konfigurasi VLAN Dasar</h3>
+
+        <p>
+            VLAN atau Virtual Local Area Network digunakan untuk membagi
+            jaringan secara logis pada switch.
+        </p>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">
+                Copy
+            </button>
+
+            <pre><code>enable
+configure terminal
+
+vlan 10
+name LAB
+
+interface fastEthernet 0/1
+switchport mode access
+switchport access vlan 10
+
+end</code></pre>
+        </div>
+    </div>
+
+
+    <!-- MATERI 7 -->
+    <div class="material">
+        <h3>7. Menyimpan Konfigurasi</h3>
+
+        <p>
+            Setelah melakukan konfigurasi, konfigurasi perlu disimpan
+            agar tidak hilang ketika perangkat direstart.
+        </p>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">
+                Copy
+            </button>
+
+            <pre><code>enable
+copy running-config startup-config</code></pre>
+        </div>
+
+        <p style="margin-top:15px;">
+            Perintah tersebut menyimpan konfigurasi yang sedang berjalan
+            ke konfigurasi startup.
+        </p>
+    </div>
+
+
+    <!-- MATERI 8 -->
+    <div class="material">
+        <h3>8. Perintah Dasar untuk Mengecek Konfigurasi</h3>
+
+        <p>
+            Beberapa perintah berikut dapat digunakan untuk melihat
+            kondisi dan konfigurasi perangkat.
+        </p>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">
+                Copy
+            </button>
+
+            <pre><code>show running-config
+show startup-config
+show ip interface brief
+show vlan brief
+show interfaces
+show version</code></pre>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- CONTOH CONFIG -->
+<section id="contoh">
+
+    <div class="section-title">
+        <h2>💻 Contoh Basic Config</h2>
+
+        <p>
+            Contoh konfigurasi sederhana sebuah router.
+        </p>
+    </div>
+
+    <div class="material">
+
+        <h3>Konfigurasi Router Dasar</h3>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">
+                Copy
+            </button>
+
+            <pre><code>enable
+configure terminal
+
+! Memberikan hostname
+hostname RIFAL-ROUTER
+
+! Password privileged mode
+enable secret rifal123
+
+! Konfigurasi interface
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+! Menyimpan konfigurasi
+end
+copy running-config startup-config</code></pre>
+        </div>
+
+        <div class="note">
+            <strong>Urutan belajar:</strong>
+            Kenali mode CLI → hostname → password →
+            interface → IP address → aktifkan interface →
+            cek konfigurasi → simpan konfigurasi.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TENTANG -->
+<section id="tentang">
+
+    <div class="section-title">
+        <h2>👨‍💻 Tentang Website</h2>
+
+        <p>
+            Website pembelajaran basic configuration.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🎯</div>
+            <h3>Tujuan</h3>
+            <p>
+                Membantu pemula memahami konsep dan perintah dasar
+                konfigurasi perangkat jaringan.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📖</div>
+            <h3>Materi</h3>
+            <p>
+                Materi meliputi CLI, hostname, password, IP address,
+                VLAN dan troubleshooting dasar.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Belajar Praktis</h3>
+            <p>
+                Setiap materi dilengkapi contoh perintah konfigurasi
+                yang dapat dipelajari langkah demi langkah.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        © 2026 <span>Belajar Basic Config bersama Rifal</span>
+    </p>
+
+    <p>
+        Dibuat untuk belajar jaringan secara sederhana 🚀
+    </p>
+</footer>
+
+
+<script>
+
+    // Fungsi untuk menyalin kode
+    function copyCode(button) {
+
+        const code =
+            button.parentElement
+            .querySelector("code")
+            .innerText;
+
+        navigator.clipboard.writeText(code)
+            .then(() => {
+
+                const originalText = button.innerText;
+
+                button.innerText = "✓ Copied!";
+
+                setTimeout(() => {
+                    button.innerText = originalText;
+                }, 1500);
+
+            })
+            .catch(() => {
+                alert("Kode gagal disalin.");
+            });
+    }
+
+
+    // Efek saat halaman selesai dimuat
+    document.addEventListener("DOMContentLoaded", () => {
+
+        console.log(
+            "Website Belajar Basic Config bersama Rifal berhasil dimuat!"
+        );
+
+    });
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Config Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .quiz-container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #222;
+    }
+
+    .question {
+      margin-bottom: 25px;
+    }
+
+    .question h3 {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      padding: 10px;
+      margin: 8px 0;
+      background: #f1f3f5;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    label:hover {
+      background: #e2e6ea;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-container">
+    <h1>Basic Config Quiz</h1>
+
+    <form id="quizForm">
+
+      <div class="question">
+        <h3>1. Apa yang dimaksud dengan Basic Configuration?</h3>
+
+        <label>
+          <input type="radio" name="q1" value="a">
+          Pengaturan dasar sebuah sistem
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="b">
+          Menghapus sistem
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="c">
+          Membuat virus
+        </label>
+      </div>
+
+
+      <div class="question">
+        <h3>2. Apa fungsi IP Address?</h3>
+
+        <label>
+          <input type="radio" name="q2" value="a">
+          Mengidentifikasi perangkat dalam jaringan
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="b">
+          Mengubah warna layar
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="c">
+          Menghapus file
+        </label>
+      </div>
+
+
+      <div class="question">
+        <h3>3. Apa fungsi DNS?</h3>
+
+        <label>
+          <input type="radio" name="q3" value="a">
+          Mengatur brightness
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="b">
+          Menerjemahkan nama domain menjadi IP Address
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="c">
+          Menghapus alamat IP
+        </label>
+      </div>
+
+
+      <div class="question">
+        <h3>4. Apa fungsi Gateway?</h3>
+
+        <label>
+          <input type="radio" name="q4" value="a">
+          Menghubungkan jaringan yang berbeda
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="b">
+          Mengganti wallpaper
+        </label>
+
+        <label>
+          <input type="radio" name="q4" value="c">
+          Menghapus DNS
+        </label>
+      </div>
+
+
+      <div class="question">
+        <h3>5. Apa fungsi Subnet Mask?</h3>
+
+        <label>
+          <input type="radio" name="q5" value="a">
+          Menentukan bagian network dan host dari IP
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="b">
+          Mengatur volume
+        </label>
+
+        <label>
+          <input type="radio" name="q5" value="c">
+          Membuat password
+        </label>
+      </div>
+
+      <button type="button" onclick="checkAnswer()">
+        Submit Jawaban
+      </button>
+
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+
+  <script>
+    function checkAnswer() {
+      const answers = {
+        q1: "a",
+        q2: "a",
+        q3: "b",
+        q4: "a",
+        q5: "a"
+      };
+
+      let score = 0;
+      let total = Object.keys(answers).length;
+
+      for (let question in answers) {
+        const selected = document.querySelector(
+          `input[name=""]:checked`
+        );
+
+        if (selected && selected.value === answers[question]) {
+          score++;
+        }
+      }
+
+      const nilai = (score / total) * 100;
+
+      document.getElementById("result").innerHTML =
+        `Skor kamu: / (%)`;
+    }
+  </script>
+
+</body>
+</html>
+function checkAnswer() {
+  const answers = {
+    q1: "a",
+    q2: "a",
+    q3: "b",
+    q4: "a",
+    q5: "a"
+  };
+
+  let benar = 0;
+  let total = Object.keys(answers).length;
+
+  for (let question in answers) {
+    const selected = document.querySelector(
+      `input[name=""]:checked`
+    );
+
+    if (selected && selected.value === answers[question]) {
+      benar++;
+    }
+  }
+
+  const salah = total - benar;
+  const nilai = Math.round((benar / total) * 100);
+
+  let keterangan;
+
+  if (nilai >= 75) {
+    keterangan = "LULUS 🎉";
+  } else {
+    keterangan = "TIDAK LULUS ❌";
+  }
+
+  document.getElementById("result").innerHTML = `
+    <div class="hasil">
+      <h2>Hasil Quiz</h2>
+      <p>Jumlah Soal: <b></b></p>
+      <p>Jawaban Benar: <b></b></p>
+      <p>Jawaban Salah: <b></b></p>
+      <p>Nilai: <b></b></p>
+      <p>Status: <b></b></p>
+    </div>
+  `;
+function checkAnswer() {
+    const answers = {
+        q1: "a",
+        q2: "a",
+        q3: "b",
+        q4: "a",
+        q5: "a"
+    };
+
+    let benar = 0;
+    const total = Object.keys(answers).length;
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            `input[name=""]:checked`
+        );
+
+        if (selected && selected.value === answers[question]) {
+            benar++;
+        }
+    }
+
+    const salah = total - benar;
+    const nilai = Math.round((benar / total) * 100);
+
+    let status = nilai >= 75 ? "LULUS 🎉" : "TIDAK LULUS ❌";
+
+    document.getElementById("result").innerHTML = `
+        <h2>Hasil Jawaban</h2>
+        <p>Total Soal: </p>
+        <p>Jawaban Benar: </p>
+        <p>Jawaban Salah: </p>
+        <p>Nilai: <strong></strong></p>
+        <p>Status: <strong></strong></p>
+    `;
+}
+
+

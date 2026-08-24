@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Basic Config - Belajar Jaringan</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0f172a;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 400px;
+            background: linear-gradient(
+                135deg,
+                #0f172a,
+                #0369a1
+            );
+
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #7dd3fc;
+        }
+
+        /* CONTENT */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 30px;
+            color: #0f172a;
+        }
+
+        /* MATERI */
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(250px, 1fr)
+            );
+
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #0284c7;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #475569;
+        }
+
+        /* CONTOH CONFIG */
+        .code-box {
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin-top: 20px;
+            font-family: monospace;
+        }
+
+        /* QUIZ */
+        #quiz {
+            background: #e0f2fe;
+        }
+
+        .question {
+            background: white;
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .question h3 {
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            background: #e0f2fe;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* HASIL */
+        #result {
+            display: none;
+            margin-top: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #result h2 {
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 50px;
+            font-weight: bold;
+            color: #0284c7;
+            margin: 10px 0;
+        }
+
+        .lulus {
+            color: #16a34a;
+        }
+
+        .tidak-lulus {
+            color: #dc2626;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <h2>Basic Config</h2>
+
+    <ul>
+        <li>
+            <a href="#home">Home</a>
+        </li>
+
+        <li>
+            <a href="#materi">Materi</a>
+        </li>
+
+        <li>
+            <a href="#quiz">Soal</a>
+        </li>
+    </ul>
+
+</nav>
+
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Belajar Basic Configuration</h1>
+
+        <p>
+            Pelajari dasar-dasar konfigurasi jaringan
+            dengan materi sederhana dan latihan soal.
+        </p>
+
+        <a href="#materi" class="btn">
+            Mulai Belajar
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- MATERI -->
+<section id="materi">
+
+    <div class="container">
+
+        <h2>📚 Materi Basic Config</h2>
+
+        <div class="materi-grid">
+
+            <!-- IP ADDRESS -->
+            <div class="card">
+
+                <h3>1. IP Address</h3>
+
+                <p>
+                    IP Address adalah alamat yang digunakan
+                    untuk mengidentifikasi sebuah perangkat
+                    dalam jaringan.
+                </p>
+
+                <div class="code-box">
+                    IP Address: 192.168.1.10
+                </div>
+
+            </div>
+
+
+            <!-- SUBNET -->
+            <div class="card">
+
+                <h3>2. Subnet Mask</h3>
+
+                <p>
+                    Subnet Mask digunakan untuk menentukan
+                    bagian network dan host pada sebuah
+                    IP Address.
+                </p>
+
+                <div class="code-box">
+                    Subnet Mask: 255.255.255.0
+                </div>
+
+            </div>
+
+
+            <!-- GATEWAY -->
+            <div class="card">
+
+                <h3>3. Default Gateway</h3>
+
+                <p>
+                    Gateway merupakan perangkat atau alamat
+                    yang digunakan untuk menghubungkan
+                    jaringan lokal dengan jaringan lain.
+                </p>
+
+                <div class="code-box">
+                    Gateway: 192.168.1.1
+                </div>
+
+            </div>
+
+
+            <!-- DNS -->
+            <div class="card">
+
+                <h3>4. DNS</h3>
+
+                <p>
+                    DNS atau Domain Name System berfungsi
+                    menerjemahkan nama domain menjadi
+                    IP Address.
+                </p>
+
+                <div class="code-box">
+                    DNS: 8.8.8.8
+                </div>
+
+            </div>
+
+
+            <!-- DHCP -->
+            <div class="card">
+
+                <h3>5. DHCP</h3>
+
+                <p>
+                    DHCP digunakan untuk memberikan
+                    konfigurasi jaringan secara otomatis
+                    kepada perangkat.
+                </p>
+
+                <div class="code-box">
+                    DHCP: Automatic IP
+                </div>
+
+            </div>
+
+
+            <!-- NETWORK CONFIG -->
+            <div class="card">
+
+                <h3>6. Basic Network Config</h3>
+
+                <p>
+                    Contoh konfigurasi dasar jaringan
+                    dapat terdiri dari IP Address,
+                    Subnet Mask, Gateway dan DNS.
+                </p>
+
+                <div class="code-box">
+                    IP      : 192.168.1.10
+                    Subnet  : 255.255.255.0
+                    Gateway : 192.168.1.1
+                    DNS     : 8.8.8.8
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUIZ -->
+<section id="quiz">
+
+    <div class="container">
+
+        <h2>📝 Latihan Soal Basic Config</h2>
+
+
+        <!-- SOAL 1 -->
+        <div class="question">
+
+            <h3>
+                1. Apa fungsi IP Address?
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q1"
+                    value="a"
+                >
+                Mengidentifikasi perangkat dalam jaringan
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q1"
+                    value="b"
+                >
+                Mengatur kecerahan monitor
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q1"
+                    value="c"
+                >
+                Menghapus file
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q1"
+                    value="d"
+                >
+                Mengatur keyboard
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 2 -->
+        <div class="question">
+
+            <h3>
+                2. Apa fungsi Subnet Mask?
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q2"
+                    value="a"
+                >
+                Mengatur suara
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q2"
+                    value="b"
+                >
+                Menentukan network dan host
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q2"
+                    value="c"
+                >
+                Menghapus IP
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q2"
+                    value="d"
+                >
+                Membuat password
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 3 -->
+        <div class="question">
+
+            <h3>
+                3. Apa fungsi Default Gateway?
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q3"
+                    value="a"
+                >
+                Menghubungkan jaringan yang berbeda
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q3"
+                    value="b"
+                >
+                Mengubah wallpaper
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q3"
+                    value="c"
+                >
+                Menghapus komputer
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q3"
+                    value="d"
+                >
+                Mengatur keyboard
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 4 -->
+        <div class="question">
+
+            <h3>
+                4. Apa kepanjangan dari DNS?
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q4"
+                    value="a"
+                >
+                Domain Network System
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q4"
+                    value="b"
+                >
+                Domain Name System
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q4"
+                    value="c"
+                >
+                Data Network Server
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q4"
+                    value="d"
+                >
+                Digital Name Server
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 5 -->
+        <div class="question">
+
+            <h3>
+                5. Apa fungsi DHCP?
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q5"
+                    value="a"
+                >
+                Memberikan konfigurasi IP secara otomatis
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q5"
+                    value="b"
+                >
+                Menghapus IP
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q5"
+                    value="c"
+                >
+                Mengganti nama komputer
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q5"
+                    value="d"
+                >
+                Mengatur monitor
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 6 -->
+        <div class="question">
+
+            <h3>
+                6. Contoh IP Address adalah?
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q6"
+                    value="a"
+                >
+                192.168.1.10
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q6"
+                    value="b"
+                >
+                255.255.255.0
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q6"
+                    value="c"
+                >
+                google.com
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q6"
+                    value="d"
+                >
+                DHCP
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 7 -->
+        <div class="question">
+
+            <h3>
+                7. Berapa nilai subnet mask yang umum
+                digunakan pada jaringan /24?
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q7"
+                    value="a"
+                >
+                255.0.0.0
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q7"
+                    value="b"
+                >
+                255.255.0.0
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q7"
+                    value="c"
+                >
+                255.255.255.0
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q7"
+                    value="d"
+                >
+                255.255.255.255
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 8 -->
+        <div class="question">
+
+            <h3>
+                8. DNS digunakan untuk...
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q8"
+                    value="a"
+                >
+                Menerjemahkan domain menjadi IP Address
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q8"
+                    value="b"
+                >
+                Menghapus jaringan
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q8"
+                    value="c"
+                >
+                Membuat RAM
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q8"
+                    value="d"
+                >
+                Mengatur brightness
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 9 -->
+        <div class="question">
+
+            <h3>
+                9. Perangkat yang biasanya menjadi
+                Default Gateway adalah...
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q9"
+                    value="a"
+                >
+                Router
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q9"
+                    value="b"
+                >
+                Keyboard
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q9"
+                    value="c"
+                >
+                Monitor
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q9"
+                    value="d"
+                >
+                Mouse
+            </label>
+
+        </div>
+
+
+        <!-- SOAL 10 -->
+        <div class="question">
+
+            <h3>
+                10. Manakah konfigurasi yang benar?
+            </h3>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q10"
+                    value="a"
+                >
+                IP: 192.168.1.10,
+                Gateway: 192.168.1.1
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q10"
+                    value="b"
+                >
+                IP: 300.300.300.300
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q10"
+                    value="c"
+                >
+                Gateway: ABCDE
+            </label>
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q10"
+                    value="d"
+                >
+                DNS: Keyboard
+            </label>
+
+        </div>
+
+
+        <!-- BUTTON -->
+        <div class="submit-area">
+
+            <button
+                class="btn"
+                onclick="hitungNilai()"
+            >
+                Periksa Jawaban
+            </button>
+
+        </div>
+
+
+        <!-- HASIL -->
+        <div id="result">
+
+            <h2>🎯 Hasil Pengerjaan</h2>
+
+            <div class="score" id="score">
+                0
+            </div>
+
+            <p>
+                Jawaban Benar:
+                <strong id="benar">0</strong>
+            </p>
+
+            <p>
+                Jawaban Salah:
+                <strong id="salah">0</strong>
+            </p>
+
+            <p>
+                Status:
+                <strong id="status"></strong>
+            </p>
+
+            <br>
+
+            <button
+                class="btn"
+                onclick="ulangQuiz()"
+            >
+                🔄 Ulangi Quiz
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 Basic Config Learning
+    </p>
+
+    <p>
+        Belajar Dasar Jaringan
+    </p>
+
+</footer>
+
+
+<script>
+
+    // JAWABAN BENAR
+    const jawabanBenar = {
+
+        q1: "a",
+        q2: "b",
+        q3: "a",
+        q4: "b",
+        q5: "a",
+        q6: "a",
+        q7: "c",
+        q8: "a",
+        q9: "a",
+        q10: "a"
+
+    };
+
+
+    // FUNGSI MENGHITUNG NILAI
+    function hitungNilai() {
+
+        let benar = 0;
+
+        const totalSoal =
+            Object.keys(jawabanBenar).length;
+
+
+        // CEK JAWABAN
+        for (
+            let soal in jawabanBenar
+        ) {
+
+            const pilihan =
+                document.querySelector(
+                    `input[name=""]:checked`
+                );
+
+
+            if (
+                pilihan &&
+                pilihan.value === jawabanBenar[soal]
+            ) {
+
+                benar++;
+
+            }
+
+        }
+
+
+        // HITUNG SALAH
+        const salah =
+            totalSoal - benar;
+
+
+        // HITUNG NILAI
+        const nilai =
+            Math.round(
+                (benar / totalSoal) * 100
+            );
+
+
+        // STATUS
+        let status;
+
+        if (nilai >= 75) {
+
+            status = "LULUS 🎉";
+
+            document
+                .getElementById("status")
+                .className = "lulus";
+
+        } else {
+
+            status = "TIDAK LULUS ❌";
+
+            document
+                .getElementById("status")
+                .className = "tidak-lulus";
+
+        }
+
+
+        // TAMPILKAN HASIL
+        document
+            .getElementById("score")
+            .textContent = nilai;
+
+
+        document
+            .getElementById("benar")
+            .textContent = benar;
+
+
+        document
+            .getElementById("salah")
+            .textContent = salah;
+
+
+        document
+            .getElementById("status")
+            .textContent = status;
+
+
+        // TAMPILKAN KOTAK HASIL
+        document
+            .getElementById("result")
+            .style.display = "block";
+
+
+        // SCROLL KE HASIL
+        document
+            .getElementById("result")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+    // FUNGSI ULANGI QUIZ
+    function ulangQuiz() {
+
+        // Hapus semua pilihan
+        const pilihan =
+            document.querySelectorAll(
+                'input[type="radio"]'
+            );
+
+
+        pilihan.forEach(
+            function(input) {
+
+                input.checked = false;
+
+            }
+        );
+
+
+        // Sembunyikan hasil
+        document
+            .getElementById("result")
+            .style.display = "none";
+
+
+        // Kembali ke soal
+        document
+            .getElementById("quiz")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+</script>
+
+</body>
+</html>
